@@ -1,0 +1,19 @@
+{
+  "venture_name": "BackSupport",
+  "products": [
+    {
+      "id": "p1",
+      "name": "School-chair lumbar support retrofit",
+      "description": "Proposed removable support for a compatible existing school chair, subject to fit assessment and pilot validation.",
+      "price": 39,
+      "currency": "USD",
+      "billing": "each",
+      "features": [
+        "One removable support per compatible chair",
+        "Chair compatibility reviewed before a pilot"
+      ],
+      "addons": "None approved"
+    }
+  ],
+  "status": "Concept-stage student venture. Pilot availability and chair compatibility require assessment."
+}

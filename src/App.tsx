@@ -1,5 +1,8 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import "./index.css";
+import publicPricing from "./public-pricing.json";
+
+const approvedProduct = publicPricing.products[0];
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-US", {
@@ -140,11 +143,16 @@ function Chair({ mode = "overlay" }: { mode?: string }) {
 }
 
 function App() {
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [solution, setSolution] = useState(0);
   const [chairs, setChairs] = useState(200);
   const [replacement, setReplacement] = useState(180);
-  const [upgrade, setUpgrade] = useState(35);
+  const [upgrade, setUpgrade] = useState(approvedProduct.price);
+  const [pricingQuantity, setPricingQuantity] = useState(25);
   const [institution, setInstitution] = useState("");
   const [space, setSpace] = useState("Classrooms");
   const [pilotChairs, setPilotChairs] = useState("25");
@@ -185,6 +193,7 @@ function App() {
           {[
             ["Why retrofit", "why"],
             ["Our approach", "solutions"],
+            ["Pricing", "pricing"],
             ["Savings estimator", "savings"],
           ].map(([label, id]) => (
             <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
@@ -222,8 +231,8 @@ function App() {
               <a className="button button-dark" href="#savings">
                 See what you could save <span aria-hidden="true">↗</span>
               </a>
-              <a className="text-link" href="#solutions">
-                Meet the concept <span aria-hidden="true">↓</span>
+              <a className="text-link" href="#pricing">
+                View the $39 concept <span aria-hidden="true">↓</span>
               </a>
             </div>
             <p className="hero-note">
@@ -388,10 +397,50 @@ function App() {
             </div>
           </div>
         </section>
+        <section className="pricing-section" id="pricing" aria-labelledby="pricing-title">
+          <div className="section-wrap">
+            <div className="section-intro split-intro">
+              <div>
+                <p className="eyebrow">03 / A CLEAR STARTING PRICE</p>
+                <h2 id="pricing-title">One chair.<br /><em>A considered next step.</em></h2>
+              </div>
+              <p>{publicPricing.status}</p>
+            </div>
+            <div className="public-pricing-grid">
+              <div className="pricing-concept">
+                <span className="pricing-badge">PROPOSED RETROFIT / FIT FIRST</span>
+                <Chair />
+                <div className="pricing-fit-note">
+                  <span aria-hidden="true">↗</span>
+                  <p>Start with the chair you have.<br /><strong>Review compatibility before a pilot.</strong></p>
+                </div>
+              </div>
+              <article className="public-price-card">
+                <p className="eyebrow">{publicPricing.venture_name}</p>
+                <h3>{approvedProduct.name}</h3>
+                <div className="public-price"><strong>{money(approvedProduct.price)}</strong><span>USD / retrofit<br />one-time price</span></div>
+                <p className="price-description">{approvedProduct.description}</p>
+                <ul className="price-features">{approvedProduct.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
+                <div className="quantity-estimator">
+                  <label htmlFor="pricing-quantity">Chairs to explore</label>
+                  <div className="quantity-controls">
+                    <button type="button" aria-label="Fewer chairs" disabled={pricingQuantity <= 1} onClick={() => setPricingQuantity(Math.max(1, pricingQuantity - 1))}>−</button>
+                    <input id="pricing-quantity" type="number" min="1" max="10000" step="1" value={pricingQuantity} onChange={event => setPricingQuantity(Math.min(10000, Math.max(1, Math.floor(Number(event.target.value) || 1))))} />
+                    <button type="button" aria-label="More chairs" disabled={pricingQuantity >= 10000} onClick={() => setPricingQuantity(Math.min(10000, pricingQuantity + 1))}>+</button>
+                  </div>
+                  <div className="quantity-total" aria-live="polite" aria-atomic="true"><span>{pricingQuantity.toLocaleString()} × {money(approvedProduct.price)}</span><strong>{money(pricingQuantity * approvedProduct.price)}</strong></div>
+                  <p>Product-price estimate at {money(approvedProduct.price)} per retrofit. Compatibility and pilot availability require assessment.</p>
+                </div>
+                <a className="button button-dark pricing-pilot-link" href="#pilot" onClick={() => { setPilotChairs(String(pricingQuantity)); setInquiryReady(false); }}>Discuss a fit assessment <span aria-hidden="true">↗</span></a>
+                <a className="text-link pricing-approach-link" href="#solutions">Explore the concept <span aria-hidden="true">↓</span></a>
+              </article>
+            </div>
+          </div>
+        </section>
         <section className="section-wrap savings-section" id="savings">
           <div className="section-intro split-intro">
             <div>
-              <p className="eyebrow">03 / PUT IT IN PERSPECTIVE</p>
+              <p className="eyebrow">04 / PUT IT IN PERSPECTIVE</p>
               <h2>
                 A smaller change.
                 <br />
@@ -459,8 +508,9 @@ function App() {
                 </label>
               </div>
               <p className="calculator-note">
-                Illustrative inputs, not BackSupport pricing. Include parts and
-                labor in your upgrade estimate. Shipping, tax, disposal,
+                Editable comparison assumptions. The retrofit input starts at the
+                {money(approvedProduct.price)} product price above; add any applicable
+                installation or other scoped costs for your comparison. Shipping, tax, disposal,
                 repairs, and future maintenance are excluded. Structural
                 suitability must be assessed separately.
               </p>
@@ -511,7 +561,7 @@ function App() {
         <section className="process-section">
           <div className="section-wrap">
             <div className="section-intro">
-              <p className="eyebrow">04 / FROM IDEA TO EVIDENCE</p>
+              <p className="eyebrow">05 / FROM IDEA TO EVIDENCE</p>
               <h2>
                 One room before
                 <br />
@@ -544,7 +594,7 @@ function App() {
         </section>
         <section className="section-wrap pilot-section" id="pilot">
           <div className="pilot-copy">
-            <p className="eyebrow">05 / LET’S START WITH YOUR SPACE</p>
+            <p className="eyebrow">06 / LET’S START WITH YOUR SPACE</p>
             <h2>
               Before you replace it,
               <br />
@@ -614,6 +664,7 @@ function App() {
                     setInquiryReady(false);
                   }}
                 >
+                  {!["10", "25", "50", "100+", "Not sure yet"].includes(pilotChairs) && <option value={pilotChairs}>{pilotChairs}</option>}
                   <option>10</option>
                   <option>25</option>
                   <option>50</option>
@@ -662,8 +713,8 @@ function App() {
                 "No. Furniture dimensions, condition, use, and institutional requirements vary. A fit and safety assessment would come before any pilot. Damaged or unsafe furniture should not be kept in use.",
               ],
               [
-                "Are these prices or guaranteed savings?",
-                "No. The estimator uses editable assumptions to compare two scenarios. Actual pricing, labor, installation, and lifecycle costs would need a scoped quote.",
+                "Is the savings estimate a quote?",
+                `The support is listed at ${money(approvedProduct.price)} per retrofit. The savings estimator uses your editable assumptions; it is not a scoped quote or a savings guarantee. Compatibility and pilot availability require assessment.`,
               ],
               [
                 "Who is BackSupport for?",
