@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "stories": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "creative_concept": {
+            "type": "string"
+          },
+          "main_character": {
+            "type": "string"
+          },
+          "setting": {
+            "type": "string"
+          },
+          "opening_situation": {
+            "type": "string"
+          },
+          "conflict": {
+            "type": "string"
+          },
+          "stakes": {
+            "type": "string"
+          },
+          "turning_point": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "brand_integration": {
+            "type": "string"
+          },
+          "emotional_arc": {
+            "type": "string"
+          },
+          "closing_message": {
+            "type": "string"
+          },
+          "call_to_action": {
+            "type": "string"
+          },
+          "audience_fit": {
+            "type": "string"
+          },
+          "objective_fit": {
+            "type": "string"
+          },
+          "synopsis": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "creative_concept",
+          "main_character",
+          "setting",
+          "opening_situation",
+          "conflict",
+          "stakes",
+          "turning_point",
+          "resolution",
+          "brand_integration",
+          "emotional_arc",
+          "closing_message",
+          "call_to_action",
+          "audience_fit",
+          "objective_fit",
+          "synopsis",
+          "tone",
+          "style"
+        ]
+      }
+    }
+  },
+  "required": [
+    "stories"
+  ]
+}
